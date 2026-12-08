@@ -42,8 +42,8 @@
         "3 months": "3 maanden",
         "30 days": "30 dagen",
         "6 months": "6 maanden",
-        "75-99% Upcoming": "75–99% binnenkort",
-        "75–99% / Upcoming": "75–99% / binnenkort",
+        "75-99% Upcoming": "75–99% bijna gereed",
+        "75–99% / Upcoming": "75–99% / bijna gereed",
         "_%n active subscription is on a plan that caps neither members nor projects, so it has no usage to band and is not counted above._::_%n active subscriptions are on a plan that caps neither members nor projects, so they have no usage to band and are not counted above._": [
             "%n actief abonnement heeft een pakket zonder limiet voor medewerkers of projecten. Het gebruik kan daarom niet worden ingedeeld en telt hierboven niet mee.",
             "%n actieve abonnementen hebben een pakket zonder limiet voor medewerkers of projecten. Het gebruik kan daarom niet worden ingedeeld en telt hierboven niet mee."
@@ -1384,8 +1384,8 @@
         "Unknown plan": "Onbekend pakket",
         "until {date}": "tot {date}",
         "Up for renewal": "Bedrag van aankomende verlengingen",
-        "Upcoming": "Binnenkort",
-        "Upcoming (75 - 99%)": "Binnenkort (75–99%)",
+        "Upcoming": "Bijna Gereed",
+        "Upcoming (75 - 99%)": "Bijna Gereed (75–99%)",
         "Update Item": "Onderdeel bijwerken",
         "Update the card schedule. Starts before a predecessor finishes are moved to the first valid day, and dependent cards are updated in Deck.": "Werk de planning van de kaart bij. Ligt de start vóór de einddatum van een voorafgaande kaart, dan wordt de start verplaatst naar de eerste geldige dag. Afhankelijke kaarten worden in de Voortgangsmonitor bijgewerkt.",
         "Update the details for this timeline item.": "Werk de gegevens van dit tijdlijnonderdeel bij.",
