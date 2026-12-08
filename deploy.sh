@@ -40,19 +40,23 @@ echo "📦 Building frontend assets..."
 npm run build
 
 # ==========================================
-# 2. RSYNC COMPILED ASSETS TO VPS
+# 2. RSYNC COMPILED ASSETS & L10N TO VPS
 # ==========================================
-echo "🚀 Syncing frontend files to VPS..."
+echo "🚀 Syncing frontend files and translations to VPS..."
 rsync -avz --delete \
   ./js/ "$VPS_USER@$VPS_HOST:$VPS_NC_PATH/custom_apps/$APP_NAME/js/"
+if [ -d "./l10n" ]; then
+  rsync -avz --delete \
+    ./l10n/ "$VPS_USER@$VPS_HOST:$VPS_NC_PATH/custom_apps/$APP_NAME/l10n/"
+fi
 
 # ==========================================
 # 3. DOCKER COMMANDS: SET PERMISSIONS AND RELOAD APP
 # ==========================================
 echo "🔧 Setting permissions and enabling app inside Docker container..."
 ssh "$VPS_USER@$VPS_HOST" "
-  # Set ownership of the synced assets to www-data inside the container
-  docker exec -u root $CONTAINER_NAME chown -R www-data:www-data /var/www/html/custom_apps/$APP_NAME/js
+  # Set ownership of the synced assets and translations to www-data inside the container
+  docker exec -u root $CONTAINER_NAME chown -R www-data:www-data /var/www/html/custom_apps/$APP_NAME/js /var/www/html/custom_apps/$APP_NAME/l10n
 
   # Reload the deployed app without triggering an App Store update.
   docker exec -u www-data $CONTAINER_NAME php occ app:disable $APP_NAME
